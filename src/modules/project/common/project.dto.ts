@@ -14,13 +14,10 @@ import {
   Validate,
   ValidateNested,
 } from 'class-validator';
-import {
-  ContentTypeEnum,
-  ProjectCategoryEnum,
-  SectionTypeEnum,
-} from 'src/enums';
-import { CloudinaryAssetDto } from './cloudinary.dto';
-import { IsImageAssetOrStringConstraint } from './image-asset-or-string.validator';
+import { CloudinaryAssetDto } from '../../../services/cloudinary/common/cloudinary.dto';
+import { IsImageAssetOrStringConstraint } from '../../../custom/validator/image-asset-or-string.validator';
+import { ContentTypeEnum, SectionTypeEnum } from '../../blog/common/blog.enum';
+import { ProjectCategoryEnum } from './project.enum';
 
 class ProjectCodeSnippetDto {
   @IsOptional()

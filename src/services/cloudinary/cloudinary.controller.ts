@@ -1,7 +1,6 @@
 import { Body, Controller, Post } from '@nestjs/common';
-
-import { GenerateSignedUploadDto } from 'src/dto';
 import { CloudinaryService } from './cloudinary.service';
+import { GenerateSignedUploadDto } from './common/cloudinary.dto';
 
 @Controller('api/v1/cloudinary')
 export class CloudinaryController {

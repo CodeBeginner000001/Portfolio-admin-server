@@ -1,14 +1,14 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Blog, BlogSchema } from 'src/schema/blog.schema';
-import { Experience, ExperienceSchema } from 'src/schema/experience.schema';
-import { Project, ProjectSchema } from 'src/schema/project.schema';
-import { User, UserSchema } from 'src/schema/user.schema';
+import { Achievement, AchievementSchema } from '../../schema/achievement.schema';
+import { Blog, BlogSchema } from '../../schema/blog.schema';
+import { Experience, ExperienceSchema } from '../../schema/experience.schema';
+import { Project, ProjectSchema } from '../../schema/project.schema';
+import { Skill, SkillSchema } from '../../schema/skill.schema';
+import { Testimonial, TestimonialSchema } from '../../schema/testimonial.schema';
+import { User, UserSchema } from '../../schema/user.schema';
 import { AnalyticsController } from './analytics.controller';
 import { AnalyticsService } from './analytics.service';
-import { Achievement, AchievementSchema } from 'src/schema/achievement.schema';
-import { Skill, SkillSchema } from 'src/schema/skill.schema';
-import { Testimonial, TestimonialSchema } from 'src/schema/testimonial.schema';
 
 @Module({
   imports: [

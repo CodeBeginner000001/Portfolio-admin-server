@@ -10,7 +10,7 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator';
-import { CloudinaryAssetDto } from './cloudinary.dto';
+import { CloudinaryAssetDto } from '../../../services/cloudinary/common/cloudinary.dto';
 
 export class TestimonialDto {
   @IsString()

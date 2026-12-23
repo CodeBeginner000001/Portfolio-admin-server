@@ -13,9 +13,9 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { CloudinaryAssetDto } from './cloudinary.dto';
-import { IsImageAssetOrStringConstraint } from './image-asset-or-string.validator';
-import { SectionTypeEnum, ContentTypeEnum } from 'src/enums';
+import { CloudinaryAssetDto } from '../../../services/cloudinary/common/cloudinary.dto';
+import { IsImageAssetOrStringConstraint } from '../../../custom/validator/image-asset-or-string.validator';
+import { ContentTypeEnum, SectionTypeEnum } from './blog.enum';
 
 class CodeSnippetDto {
   @IsString()

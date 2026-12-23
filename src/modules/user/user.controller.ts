@@ -9,10 +9,8 @@ import {
   Res,
 } from '@nestjs/common';
 import type { Response } from 'express';
-
-import { SearchUserQueryDto, UpdateUserDto } from 'src/dto';
-
 import { UserService } from './user.service';
+import { SearchUserQueryDto, UpdateUserDto } from './common/user.dto';
 
 @Controller('api/v1/user')
 export class UserController {

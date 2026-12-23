@@ -9,15 +9,8 @@ import {
   Query,
 } from '@nestjs/common';
 
-import {
-  AchievementScopedIdParamDto,
-  AchievementDto,
-  AchievementUserParamDto,
-  SearchAchievementQueryDto,
-  UpdateAchievementDto,
-} from 'src/dto';
-
 import { AchievementService } from './achievement.service';
+import { AchievementDto, AchievementScopedIdParamDto, AchievementUserParamDto, SearchAchievementQueryDto, UpdateAchievementDto } from './common/achievement.dto';
 
 @Controller('api/v1/achievement')
 export class AchievementController {

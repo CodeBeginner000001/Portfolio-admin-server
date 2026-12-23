@@ -1,5 +1,5 @@
-import { SkillCategoryEnum } from 'src/enums';
-import { CloudinaryImageAsset } from './image.interface';
+import { CloudinaryImageAsset } from '../../../services/cloudinary/common/image.interface';
+import { SkillCategoryEnum } from './skill.enum';
 
 export type SkillIcon = CloudinaryImageAsset;
 

@@ -1,4 +1,4 @@
-import { CloudinaryImageAsset } from './image.interface';
+import { CloudinaryImageAsset } from '../../../services/cloudinary/common/image.interface';
 
 export interface BlogCodeSnippet {
   language: string;

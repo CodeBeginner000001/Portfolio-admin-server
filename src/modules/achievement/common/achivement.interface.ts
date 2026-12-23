@@ -1,5 +1,5 @@
-import { PositionEnum } from 'src/enums';
-import { CloudinaryImageAsset } from './image.interface';
+import { CloudinaryImageAsset } from '../../../services/cloudinary/common/image.interface';
+import { PositionEnum } from './achievement.enum';
 
 export interface CreateAchievement {
   user_id: string;

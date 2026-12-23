@@ -1,4 +1,4 @@
-import { CloudinaryImageAsset } from 'src/interfaces/image.interface';
+import { CloudinaryImageAsset } from "../../../services/cloudinary/common/image.interface";
 
 export interface SocialLink {
   id?: string;

@@ -1,20 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-
-import { CreateProject, ProjectImage, UpdateProject } from 'src/interfaces';
-import { CloudinaryImageAsset } from 'src/interfaces/image.interface';
-import {
-  InvalidProjectUserIdException,
-  InvalidProjectIdException,
-  ProjectUserNotFoundException,
-  ProjectSearchQueryRequiredException,
-  ProjectSlugAlreadyExistsException,
-  ProjectNotFoundException,
-} from 'src/exceptions/project.exceptions';
-import { Project, ProjectDocument } from 'src/schema/project.schema';
-import { User, UserDocument } from 'src/schema/user.schema';
-import { handleError } from 'src/utils/error-handler';
+import { Project, ProjectDocument } from '../../schema/project.schema';
+import { User, UserDocument } from '../../schema/user.schema';
+import { CloudinaryImageAsset } from '../../services/cloudinary/common/image.interface';
+import { handleError } from '../../utils/error-handler';
+import { InvalidProjectIdException, InvalidProjectUserIdException, ProjectNotFoundException, ProjectSearchQueryRequiredException, ProjectSlugAlreadyExistsException, ProjectUserNotFoundException } from './common/project.exceptions';
+import { CreateProject, ProjectImage, UpdateProject } from './common/project.interface';
 
 @Injectable()
 export class ProjectService {

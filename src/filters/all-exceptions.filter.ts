@@ -7,8 +7,7 @@ import {
 } from '@nestjs/common';
 import type { ValidationError } from 'class-validator';
 import { Request, Response } from 'express';
-
-import { ErrorResponse } from 'src/interfaces/api-response.interface';
+import { ErrorResponse } from '../interfaces/api-response.interface';
 
 const VALIDATION_CONSTRAINT_PRIORITY = [
   'isDefined',

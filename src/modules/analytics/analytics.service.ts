@@ -1,22 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { InvalidBlogUserIdException } from 'src/exceptions';
-import { AnalyticsUserNotFoundException } from 'src/exceptions/analytics.exceptions';
-import {
-  Achievement,
-  AchievementDocument,
-} from 'src/schema/achievement.schema';
-import { Blog, BlogDocument } from 'src/schema/blog.schema';
-import { Experience, ExperienceDocument } from 'src/schema/experience.schema';
-import { Project, ProjectDocument } from 'src/schema/project.schema';
-import { Skill, SkillDocument } from 'src/schema/skill.schema';
-import {
-  Testimonial,
-  TestimonialDocument,
-} from 'src/schema/testimonial.schema';
-import { User, UserDocument } from 'src/schema/user.schema';
-import { handleError } from 'src/utils/error-handler';
+import { Achievement, AchievementDocument } from '../../schema/achievement.schema';
+import { Blog, BlogDocument } from '../../schema/blog.schema';
+import { Experience, ExperienceDocument } from '../../schema/experience.schema';
+import { Project, ProjectDocument } from '../../schema/project.schema';
+import { Skill, SkillDocument } from '../../schema/skill.schema';
+import { Testimonial, TestimonialDocument } from '../../schema/testimonial.schema';
+import { User, UserDocument } from '../../schema/user.schema';
+import { handleError } from '../../utils/error-handler';
+import { InvalidBlogUserIdException } from '../blog/common/blog.exceptions';
+import { AnalyticsUserNotFoundException } from './common/analytics.exceptions';
 
 type AvgRatingResult = {
   _id: null;

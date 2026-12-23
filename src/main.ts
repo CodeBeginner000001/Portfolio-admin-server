@@ -4,9 +4,9 @@ import { NestFactory } from '@nestjs/core';
 
 import { AppLogger } from './common/app.logger';
 import { AppModule } from './app.module';
-import { getCorsOptions } from './config/cors';
-import { configDefaults } from './config';
+import { getCorsOptions } from './config/cors.config';
 import { collectValidationMessages } from './utils/validation-error';
+import { configDefaults } from './config/config.constants';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -42,4 +42,7 @@ async function bootstrap() {
 
   await app.listen(configService.get<number>('PORT', configDefaults.app.port));
 }
-void bootstrap();
+void bootstrap().catch((err) => {
+  console.error('Error starting server', err);
+  process.exit(1);
+});

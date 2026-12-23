@@ -11,8 +11,8 @@ import {
   ValidatorConstraint,
   ValidatorConstraintInterface,
 } from 'class-validator';
-import { PositionEnum } from 'src/enums';
-import { CloudinaryAssetDto } from './cloudinary.dto';
+import { CloudinaryAssetDto } from '../../../services/cloudinary/common/cloudinary.dto';
+import { PositionEnum } from './achievement.enum';
 
 const ALLOWED_ASSET_KEYS = new Set([
   'publicId',

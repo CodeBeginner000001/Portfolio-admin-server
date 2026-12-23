@@ -8,16 +8,8 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-
-import {
-  SearchTestimonialQueryDto,
-  TestimonialScopedIdParamDto,
-  TestimonialDto,
-  TestimonialUserParamDto,
-  UpdateTestimonialDto,
-} from 'src/dto';
-
 import { TestimonialService } from './testimonial.service';
+import { SearchTestimonialQueryDto, TestimonialDto, TestimonialScopedIdParamDto, TestimonialUserParamDto, UpdateTestimonialDto } from './common/testimonial.dto';
 
 @Controller('api/v1/testimonial')
 export class TestimonialController {

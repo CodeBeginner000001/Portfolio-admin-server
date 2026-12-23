@@ -8,16 +8,8 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-
-import {
-  BlogDto,
-  BlogScopedIdParamDto,
-  BlogUserParamDto,
-  SearchBlogQueryDto,
-  UpdateBlogDto,
-} from 'src/dto';
-
 import { BlogService } from './blog.service';
+import { BlogDto, BlogScopedIdParamDto, BlogUserParamDto, SearchBlogQueryDto, UpdateBlogDto } from './common/blog.dto';
 
 @Controller('api/v1/blog')
 export class BlogController {

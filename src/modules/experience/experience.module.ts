@@ -1,11 +1,9 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-
-import { Experience, ExperienceSchema } from 'src/schema/experience.schema';
-import { User, UserSchema } from 'src/schema/user.schema';
-
 import { ExperienceController } from './experience.controller';
 import { ExperienceService } from './experience.service';
+import { Experience, ExperienceSchema } from '../../schema/experience.schema';
+import { User, UserSchema } from '../../schema/user.schema';
 
 @Module({
   imports: [

@@ -2,8 +2,8 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ProjectController } from './project.controller';
 import { ProjectService } from './project.service';
-import { Project, ProjectSchema } from 'src/schema/project.schema';
-import { User, UserSchema } from 'src/schema/user.schema';
+import { Project, ProjectSchema } from '../../schema/project.schema';
+import { User, UserSchema } from '../../schema/user.schema';
 
 @Module({
   imports: [

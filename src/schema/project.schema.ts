@@ -15,13 +15,10 @@ import type {
   ProjectQuestion as ProjectQuestionShape,
   ProjectRepository as ProjectRepositoryShape,
   ProjectSeo as ProjectSeoShape,
-} from 'src/interfaces/project.interface';
+} from '../modules/project/common/project.interface';
 import { ImageAsset, ImageAssetSchema } from './image-asset.schema';
-import {
-  ContentTypeEnum,
-  SectionTypeEnum,
-  ProjectCategoryEnum,
-} from 'src/enums';
+import { ProjectCategoryEnum } from '../modules/project/common/project.enum';
+import { ContentTypeEnum, SectionTypeEnum } from '../modules/blog/common/blog.enum';
 
 export type ProjectDocument = HydratedDocument<Project>;
 const PROJECT_CATEGORY_VALUES = Object.values(ProjectCategoryEnum);

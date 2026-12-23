@@ -9,15 +9,8 @@ import {
   Query,
 } from '@nestjs/common';
 
-import {
-  ExperienceScopedIdParamDto,
-  ExperienceDto,
-  ExperienceUserParamDto,
-  SearchExperienceQueryDto,
-  UpdateExperienceDto,
-} from 'src/dto';
-
 import { ExperienceService } from './experience.service';
+import { ExperienceDto, ExperienceScopedIdParamDto, ExperienceUserParamDto, SearchExperienceQueryDto, UpdateExperienceDto } from './common/experience.dto';
 
 @Controller('api/v1/experience')
 export class ExperienceController {

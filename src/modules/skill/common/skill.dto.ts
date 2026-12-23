@@ -7,8 +7,8 @@ import {
   IsString,
   ValidateNested,
 } from 'class-validator';
-import { SkillCategoryEnum } from 'src/enums';
-import { CloudinaryAssetDto } from './cloudinary.dto';
+import { CloudinaryAssetDto } from '../../../services/cloudinary/common/cloudinary.dto';
+import { SkillCategoryEnum } from './skill.enum';
 
 export class SkillDto {
   @IsString({ message: 'name: name must be a string' })

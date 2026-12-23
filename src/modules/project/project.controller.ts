@@ -8,16 +8,8 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-
-import {
-  ProjectDto,
-  ProjectScopedIdParamDto,
-  ProjectUserParamDto,
-  SearchProjectQueryDto,
-  UpdateProjectDto,
-} from 'src/dto';
-
 import { ProjectService } from './project.service';
+import { ProjectDto, ProjectScopedIdParamDto, ProjectUserParamDto, SearchProjectQueryDto, UpdateProjectDto } from './common/project.dto';
 
 @Controller('api/v1/project')
 export class ProjectController {

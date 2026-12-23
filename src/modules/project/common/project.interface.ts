@@ -1,5 +1,5 @@
-import { CloudinaryImageAsset } from './image.interface';
-import { ProjectCategoryEnum } from 'src/enums';
+import { CloudinaryImageAsset } from '../../../services/cloudinary/common/image.interface';
+import { ProjectCategoryEnum } from './project.enum';
 
 export type ProjectFlexibleObject = Record<string, unknown>;
 

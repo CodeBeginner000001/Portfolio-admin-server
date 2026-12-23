@@ -2,21 +2,13 @@ import { Injectable, BadGatewayException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { ConfigService } from '@nestjs/config';
-import {
-  InvalidUserSkillIdException,
-  InvalidUserIdException,
-  UserNotFoundException,
-  UserResumeDownloadFailedException,
-  UserResumeNotFoundException,
-  UserSearchQueryRequiredException,
-  UserSkillNotFoundException,
-} from 'src/exceptions/user.exceptions';
-import { UserUpdate } from 'src/interfaces';
-import { Skill } from 'src/schema/skill.schema';
-import { User, UserDocument } from 'src/schema/user.schema';
-import { handleError } from 'src/utils/error-handler';
-import { GithubCache, GithubCacheDocument } from 'src/schema/github.schema';
 import * as crypto from 'crypto';
+import { GithubCache, GithubCacheDocument } from '../../schema/github.schema';
+import { Skill } from '../../schema/skill.schema';
+import { User, UserDocument } from '../../schema/user.schema';
+import { handleError } from '../../utils/error-handler';
+import { InvalidUserIdException, InvalidUserSkillIdException, UserNotFoundException, UserResumeDownloadFailedException, UserResumeNotFoundException, UserSearchQueryRequiredException, UserSkillNotFoundException } from './common/user.exceptions';
+import { UserUpdate } from './common/user.interface';
 interface DownloadedResume {
   buffer: Buffer;
   contentType: string;

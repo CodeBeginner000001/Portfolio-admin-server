@@ -5,8 +5,8 @@ import {
   Schema as MongooseSchema,
   Types,
 } from 'mongoose';
-import { PositionEnum } from 'src/enums';
 import { ImageAsset } from './image-asset.schema';
+import { PositionEnum } from '../modules/achievement/common/achievement.enum';
 
 export type AchievementDocument = HydratedDocument<Achievement>;
 

@@ -9,8 +9,7 @@ import {
   Max,
   Min,
 } from 'class-validator';
-
-import { configDefaults } from 'src/config';
+import { configDefaults } from '../../../config/config.constants';
 
 export class GenerateSignedUploadDto {
   @IsString()

@@ -6,15 +6,9 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { v2 as cloudinary } from 'cloudinary';
-
-import { AppLogger } from 'src/common/app.logger';
-import { configDefaults } from 'src/config';
-import {
-  CloudinaryConfigurationMissingException,
-  CloudinaryFolderRequiredException,
-  CloudinaryInvalidImageCountException,
-  CloudinarySignedUploadGenerationException,
-} from 'src/exceptions/cloudinary.exceptions';
+import { AppLogger } from '../../common/app.logger';
+import { CloudinaryConfigurationMissingException, CloudinaryFolderRequiredException, CloudinaryInvalidImageCountException, CloudinarySignedUploadGenerationException } from './common/cloudinary.exceptions';
+import { configDefaults } from '../../config/config.constants';
 
 export interface SignedUploadItem {
   index: number;

@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Blog, BlogSchema } from 'src/schema/blog.schema';
 import { BlogController } from './blog.controller';
 import { BlogService } from './blog.service';
-import { User, UserSchema } from 'src/schema/user.schema';
+import { Blog, BlogSchema } from '../../schema/blog.schema';
+import { User, UserSchema } from '../../schema/user.schema';
 
 @Module({
   imports: [

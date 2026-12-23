@@ -1,8 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-
 import { Skill, SkillSchema } from '../../schema/skill.schema';
-
 import { SkillController } from './skill.controller';
 import { SkillService } from './skill.service';
 

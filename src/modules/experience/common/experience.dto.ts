@@ -10,7 +10,7 @@ import {
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
-import { CloudinaryAssetDto } from './cloudinary.dto';
+import { CloudinaryAssetDto } from '../../../services/cloudinary/common/cloudinary.dto';
 
 const trimString = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;

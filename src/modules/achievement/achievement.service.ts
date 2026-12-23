@@ -1,21 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import {
-  AchievementAlreadyExistsException,
-  AchievementNotFoundException,
-  AchievementSearchQueryRequiredException,
-  AchievementUserNotFoundException,
-  InvalidAchievementIdException,
-  InvalidAchievementUserIdException,
-} from 'src/exceptions/achievement.exceptions';
-import { CreateAchievement, UpdateAchievement } from 'src/interfaces';
-import {
-  Achievement,
-  AchievementDocument,
-} from 'src/schema/achievement.schema';
-import { User, UserDocument } from 'src/schema/user.schema';
-import { handleError } from 'src/utils/error-handler';
+import { Achievement, AchievementDocument } from '../../schema/achievement.schema';
+import { User, UserDocument } from '../../schema/user.schema';
+import { handleError } from '../../utils/error-handler';
+import { AchievementAlreadyExistsException, AchievementNotFoundException, AchievementSearchQueryRequiredException, AchievementUserNotFoundException, InvalidAchievementIdException, InvalidAchievementUserIdException } from './common/achievement.exceptions';
+import { CreateAchievement, UpdateAchievement } from './common/achivement.interface';
 
 @Injectable()
 export class AchievementService {

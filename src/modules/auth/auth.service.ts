@@ -1,13 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-
-import { AuthLoginDto, AuthRegisterDto } from 'src/dto';
-import { InvalidCredentialsException } from 'src/exceptions/auth.exceptions';
-import { UserEmailAlreadyExistsException } from 'src/exceptions/user.exceptions';
-import { User, UserDocument } from 'src/schema/user.schema';
-import { hashPassword, normalizeEmail, verifyPassword } from 'src/utils/auth';
-import { handleError } from 'src/utils/error-handler';
+import { User, UserDocument } from '../../schema/user.schema';
+import { hashPassword, normalizeEmail, verifyPassword } from '../../utils/auth';
+import { handleError } from '../../utils/error-handler';
+import { UserEmailAlreadyExistsException } from '../user/common/user.exceptions';
+import { AuthLoginDto, AuthRegisterDto } from './common/auth.dto';
+import { InvalidCredentialsException } from './common/auth.exceptions';
 
 @Injectable()
 export class AuthService {

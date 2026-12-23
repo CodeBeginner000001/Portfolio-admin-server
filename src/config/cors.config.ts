@@ -1,7 +1,7 @@
 import { ConfigService } from '@nestjs/config';
 
 function getClientOrigins(configService: ConfigService) {
-  return (configService.get<string>('CLIENT_URL') ?? '')
+  return (configService.get<string>('app.clientUrl') ?? '')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean);

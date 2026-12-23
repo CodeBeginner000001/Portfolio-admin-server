@@ -1,17 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { CloudinaryAssetDto } from 'src/dto';
-
-import {
-  InvalidSkillIdException,
-  SkillAlreadyExistsException,
-  SkillNotFoundException,
-  SkillSearchQueryRequiredException,
-} from 'src/exceptions/skill.exceptions';
-import type { ResolvedSkillInput } from 'src/interfaces';
-import { Skill } from 'src/schema/skill.schema';
-import { handleError } from 'src/utils/error-handler';
+import { Skill } from '../../schema/skill.schema';
+import { CloudinaryAssetDto } from '../../services/cloudinary/common/cloudinary.dto';
+import { handleError } from '../../utils/error-handler';
+import { InvalidSkillIdException, SkillAlreadyExistsException, SkillNotFoundException, SkillSearchQueryRequiredException } from './common/skill.exceptions';
+import { ResolvedSkillInput } from './common/skill.interface';
 
 @Injectable()
 export class SkillService {
