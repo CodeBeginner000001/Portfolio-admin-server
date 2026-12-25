@@ -1,12 +1,11 @@
 import { BadRequestException, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
-
 import { AppLogger } from './common/app.logger';
 import { AppModule } from './app.module';
 import { getCorsOptions } from './config/cors.config';
 import { collectValidationMessages } from './utils/validation-error';
-import { configDefaults } from './config/config.constants';
+import { logStartupInfo } from './common/starter-logger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -20,6 +19,7 @@ async function bootstrap() {
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
+      stopAtFirstError: false,
       exceptionFactory: (errors) => {
         const messages = collectValidationMessages(errors);
 
@@ -40,7 +40,10 @@ async function bootstrap() {
 
   app.enableCors(getCorsOptions(configService));
 
-  await app.listen(configService.get<number>('PORT', configDefaults.app.port));
+  await app.listen(configService.getOrThrow<number>('app.port'));
+
+  // Startup information
+  logStartupInfo(app.get(AppLogger), configService);
 }
 void bootstrap().catch((err) => {
   console.error('Error starting server', err);

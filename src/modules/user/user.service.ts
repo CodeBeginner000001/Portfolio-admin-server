@@ -29,7 +29,7 @@ export class UserService {
     private readonly configService: ConfigService,
   ) {
     this.secretKey = Buffer.from(
-      this.configService.getOrThrow<string>('ENCRYPTION_KEY'),
+      this.configService.getOrThrow<string>('encryption.secret'),
       'hex',
     );
   }

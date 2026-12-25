@@ -92,15 +92,17 @@ export class MongoService implements OnModuleInit, OnApplicationShutdown {
   }
 
   private getSettings(): MongoSettings {
-    const nodeEnv = this.configService.getOrThrow<string>('NODE_ENV');
-    const environment = nodeEnv === 'production' ? 'prod' : 'dev';
-    const mongoUrl = this.configService.getOrThrow<string>('DB_URL');
+    const environment = this.configService.getOrThrow<'dev' | 'prod'>(
+      'app.env',
+    );
+
+    const mongoUrl = this.configService.getOrThrow<string>('mongo.url');
+
     const { baseUri, explicitDatabaseName, displayUri } =
       splitMongoUri(mongoUrl);
+
     const databaseName =
-      environment === 'prod'
-        ? this.configService.getOrThrow<string>('MONGO_DB_PROD')
-        : this.configService.getOrThrow<string>('MONGO_DB_DEV');
+      this.configService.getOrThrow<string>('mongo.databaseName');
 
     return {
       environment,
@@ -109,17 +111,16 @@ export class MongoService implements OnModuleInit, OnApplicationShutdown {
       databaseName,
       target: `${maskMongoUrl(displayUri)}/${databaseName}`,
       connectTimeoutMs:
-        this.configService.getOrThrow<number>('MONGO_CONNECT_TIMEOUT_SECONDS') *
+        this.configService.getOrThrow<number>('mongo.connectTimeoutSeconds') *
         1000,
       maxRetries: Math.max(
-        this.configService.getOrThrow<number>('MONGO_MAX_RETRIES'),
+        this.configService.getOrThrow<number>('mongo.maxRetries'),
         1,
       ),
       retryDelayMs:
-        this.configService.getOrThrow<number>('MONGO_RETRY_DELAY_SECONDS') *
-        1000,
+        this.configService.getOrThrow<number>('mongo.retryDelaySeconds') * 1000,
       cooldownMs:
-        this.configService.getOrThrow<number>('MONGO_COOLDOWN_SECONDS') * 1000,
+        this.configService.getOrThrow<number>('mongo.cooldownSeconds') * 1000,
     };
   }
 

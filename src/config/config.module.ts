@@ -7,10 +7,11 @@ import { validateEnv } from './env.validation';
 @Module({
   imports: [
     ConfigModule.forRoot({
-      isGlobal: true,
-      envFilePath: '.env',
-      validate: validateEnv,
-      load: [appConfig],
+      // Configure the global configuration module
+      isGlobal: true, // Make the configuration module available globally in the application
+      envFilePath: '.env', // Specify the path to the .env file that contains environment variables
+      load: [appConfig], // Load the configuration from the appConfig function, which merges default values with environment variables
+      validate: validateEnv, // Validate the environment variables using the validateEnv function
     }),
   ],
 })

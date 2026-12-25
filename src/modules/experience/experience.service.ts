@@ -4,10 +4,10 @@ import { Model, Types } from 'mongoose';
 import { ExperienceAlreadyExistsException, ExperienceNotFoundException, ExperienceSearchQueryRequiredException, ExperienceUserNotFoundException, InvalidExperienceIdException, InvalidExperienceUserIdException } from './common/experience.exceptions';
 import { CloudinaryImageAsset } from '../../services/cloudinary/common/image.interface';
 import { ResolvedExperienceInput, UpdateExperience } from './common/experience.interface';
-import { slugify } from 'zod';
 import { handleError } from '../../utils/error-handler';
 import { Experience, ExperienceDocument } from '../../schema/experience.schema';
 import { User, UserDocument } from '../../schema/user.schema';
+import { slugify } from '../../utils/slugify';
 
 @Injectable()
 export class ExperienceService {
