@@ -1,7 +1,6 @@
 import { CloudinaryImageAsset } from "../../../services/cloudinary/common/image.interface";
 
 export interface CreateExperience {
-  user_id: string;
   start_date: string;
   end_date?: string;
   location?: string;
@@ -28,7 +27,6 @@ export interface UpdateExperience {
 }
 
 export interface ResolvedExperienceInput {
-  user_id: string;
   start_date: string;
   end_date?: string;
   location?: string;

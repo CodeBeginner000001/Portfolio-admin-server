@@ -119,10 +119,6 @@ class IsCloudinaryAssetOrUrlConstraint implements ValidatorConstraintInterface {
 }
 
 export class AchievementDto {
-  @IsMongoId()
-  @IsNotEmpty()
-  user_id!: string;
-
   @IsDateString()
   achievement_date!: string;
 
@@ -198,15 +194,7 @@ export class SearchAchievementQueryDto {
   competition_name?: string;
 }
 
-export class AchievementUserParamDto {
-  @IsMongoId({
-    message: 'user_id: user_id must be a valid',
-  })
-  @IsNotEmpty({ message: 'user_id: user_id is required' })
-  user_id!: string;
-}
-
-export class AchievementScopedIdParamDto extends AchievementUserParamDto {
+export class AchievementScopedIdParamDto {
   @IsMongoId({
     message: 'id: id must be a valid',
   })

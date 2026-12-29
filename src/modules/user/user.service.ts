@@ -7,7 +7,7 @@ import { GithubCache, GithubCacheDocument } from '../../schema/github.schema';
 import { Skill } from '../../schema/skill.schema';
 import { User, UserDocument } from '../../schema/user.schema';
 import { handleError } from '../../utils/error-handler';
-import { InvalidUserIdException, InvalidUserSkillIdException, UserNotFoundException, UserResumeDownloadFailedException, UserResumeNotFoundException, UserSearchQueryRequiredException, UserSkillNotFoundException } from './common/user.exceptions';
+import { InvalidUserIdException, InvalidUserSkillIdException, UserNotFoundException, UserResumeDownloadFailedException, UserResumeNotFoundException, UserSkillNotFoundException } from './common/user.exceptions';
 import { UserUpdate } from './common/user.interface';
 interface DownloadedResume {
   buffer: Buffer;
@@ -34,22 +34,6 @@ export class UserService {
     );
   }
 
-  async getAllUsers() {
-    try {
-      const users = await this.userCollection
-        .find()
-        .populate('skills.skill_id')
-        .sort({ createdAt: -1 });
-
-      return {
-        success: true,
-        data: users,
-      };
-    } catch (e: unknown) {
-      handleError(e, 'Failed to fetch users');
-    }
-  }
-
   async getUserById(id: string) {
     try {
       if (!Types.ObjectId.isValid(id)) {
@@ -70,46 +54,6 @@ console.log('Fetched user:', user); // Log the fetched user for debugging
       };
     } catch (e: unknown) {
       handleError(e, 'Failed to fetch user');
-    }
-  }
-
-  async searchUsers(query: { name?: string; skill_id?: string }) {
-    try {
-      const name = query.name?.trim();
-      const skillId = query.skill_id?.trim();
-
-      if (!name && !skillId) {
-        throw new UserSearchQueryRequiredException();
-      }
-
-      const filters: Record<string, unknown> = {};
-
-      if (name) {
-        filters.name = {
-          $regex: this.escapeRegex(name),
-          $options: 'i',
-        };
-      }
-
-      if (skillId) {
-        if (!Types.ObjectId.isValid(skillId)) {
-          throw new InvalidUserSkillIdException();
-        }
-
-        filters['skills.skill_id'] = new Types.ObjectId(skillId);
-      }
-
-      const users = await this.userCollection
-        .find(filters)
-        .populate('skills.skill_id')
-        .sort({ createdAt: -1 });
-
-      return {
-        success: true,
-        data: users,
-      };
-    } catch (e: unknown) {
-      handleError(e, 'Failed to search users');
     }
   }
 
@@ -326,10 +270,6 @@ console.log('Fetched user:', user); // Log the fetched user for debugging
       yoe: skill.yoe,
       scale: skill.scale,
     }));
-  }
-
-  private escapeRegex(value: string): string {
-    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
   private resolveResumeFileName(user: UserDocument): string {

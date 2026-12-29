@@ -523,15 +523,7 @@ export class SearchProjectQueryDto {
   isActive?: string;
 }
 
-export class ProjectUserParamDto {
-  @IsMongoId({
-    message: 'user: user must be a valid',
-  })
-  @IsNotEmpty({ message: 'user: user is required' })
-  user_id!: string;
-}
-
-export class ProjectScopedIdParamDto extends ProjectUserParamDto {
+export class ProjectScopedIdParamDto {
   @IsMongoId({
     message: 'id: id must be a valid',
   })

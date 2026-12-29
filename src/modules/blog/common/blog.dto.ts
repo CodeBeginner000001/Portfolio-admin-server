@@ -266,15 +266,7 @@ export class SearchBlogQueryDto {
   isActive?: string;
 }
 
-export class BlogUserParamDto {
-  @IsMongoId({
-    message: 'user: user must be a valid',
-  })
-  @IsNotEmpty({ message: 'user: user is required' })
-  user_id!: string;
-}
-
-export class BlogScopedIdParamDto extends BlogUserParamDto {
+export class BlogScopedIdParamDto {
   @IsMongoId({
     message: 'id: id must be a valid',
   })

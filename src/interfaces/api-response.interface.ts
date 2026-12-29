@@ -15,4 +15,5 @@ export interface SuccessResponse<T> extends ResponseMetadata {
 export interface ErrorResponse extends ResponseMetadata {
   success: false;
   error: string;
+  retryAfter?: number;
 }

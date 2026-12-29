@@ -18,9 +18,9 @@ export class ExperienceService {
     private readonly userCollection: Model<UserDocument>,
   ) {}
 
-  async createExperience(body: ResolvedExperienceInput) {
+  async createExperience(ownerId: string, body: ResolvedExperienceInput) {
     try {
-      const userId = await this.resolveValidatedUserId(body.user_id);
+      const userId = await this.resolveValidatedUserId(ownerId);
       const organizationLogo = this.resolveOrganizationLogo(
         body.organization_name,
         body.organization_logo_url,

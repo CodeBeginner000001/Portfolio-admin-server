@@ -1,38 +1,24 @@
-import {
-  randomBytes,
-  scrypt as nodeScrypt,
-  timingSafeEqual,
-} from 'node:crypto';
-import { promisify } from 'node:util';
+import * as bcrypt from 'bcrypt';
+import { createHash } from 'node:crypto';
 
-const scrypt = promisify(nodeScrypt);
+const SALT_ROUNDS = 10;
 
 export const normalizeEmail = (email: string): string =>
   email.trim().toLowerCase();
 
-export const hashPassword = async (password: string): Promise<string> => {
-  const salt = randomBytes(16).toString('hex');
-  const derivedKey = (await scrypt(password, salt, 64)) as Buffer;
+export const hashPassword = (password: string): Promise<string> =>
+  bcrypt.hash(password, SALT_ROUNDS);
 
-  return `${salt}:${derivedKey.toString('hex')}`;
-};
-
-export const verifyPassword = async (
+export const verifyPassword = (
   password: string,
   hashedPassword: string,
-): Promise<boolean> => {
-  const [salt, savedHash] = hashedPassword.split(':');
+): Promise<boolean> => bcrypt.compare(password, hashedPassword);
 
-  if (!salt || !savedHash) {
-    return false;
-  }
+export const hashOtp = (otp: string): Promise<string> =>
+  bcrypt.hash(otp, SALT_ROUNDS);
 
-  const derivedKey = (await scrypt(password, salt, 64)) as Buffer;
-  const savedHashBuffer = Buffer.from(savedHash, 'hex');
+export const verifyOtp = (otp: string, hashedOtp: string): Promise<boolean> =>
+  bcrypt.compare(otp, hashedOtp);
 
-  if (savedHashBuffer.length !== derivedKey.length) {
-    return false;
-  }
-
-  return timingSafeEqual(savedHashBuffer, derivedKey);
-};
+export const hashToken = (token: string): string =>
+  createHash('sha256').update(token).digest('hex');

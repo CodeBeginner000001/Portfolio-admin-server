@@ -17,6 +17,15 @@ export const configDefaults = {
   client: {
     url: '*',
   },
+  jwt: {
+    expiresIn: '7d',
+  },
+  otp: {
+    resendCooldownSeconds: 30,
+    maxAttempts: 5,
+    expirationMinutes: 5,
+    resetTokenExpirationMinutes: 15,
+  },
   cloudinary: {
     defaultResourceType: 'image',
     maxUploadCount: 20,

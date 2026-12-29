@@ -72,15 +72,7 @@ export class UpdateTestimonialDto {
   testimonial_date?: string;
 }
 
-export class TestimonialUserParamDto {
-  @IsMongoId({
-    message: 'user_id: user_id must be a valid',
-  })
-  @IsNotEmpty({ message: 'user_id: user_id is required' })
-  user_id!: string;
-}
-
-export class TestimonialScopedIdParamDto extends TestimonialUserParamDto {
+export class TestimonialScopedIdParamDto {
   @IsMongoId({
     message: 'id: id must be a valid',
   })

@@ -101,16 +101,6 @@ class UserSkillDto {
   scale!: number;
 }
 
-export class SearchUserQueryDto {
-  @IsOptional()
-  @IsString()
-  name?: string;
-
-  @IsOptional()
-  @IsMongoId()
-  skill_id?: string;
-}
-
 export class EnvDto {
   @IsOptional()
   @IsString()

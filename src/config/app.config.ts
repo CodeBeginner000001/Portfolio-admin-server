@@ -48,6 +48,39 @@ export default () => {
     encryption: {
       secret: process.env.ENCRYPTION_SECRET ?? '',
     },
+    aws: {
+      region: process.env.AWS_REGION ?? '',
+      accessKeyId: process.env.AWS_ACCESS_KEY_ID ?? '',
+      secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY ?? '',
+      sqsEmailQueueUrl: process.env.AWS_SQS_EMAIL_QUEUE_URL ?? '',
+    },
+    auth: {
+      supportEmail: process.env.SUPPORT_EMAIL ?? '',
+    },
+    jwt: {
+      secret:
+        process.env.JWT_SECRET ??
+        process.env.ENCRYPTION_SECRET ??
+        'dev-jwt-secret',
+      expiresIn: process.env.JWT_EXPIRES_IN ?? configDefaults.jwt.expiresIn,
+    },
+    otp: {
+      resendCooldownSeconds: Number(
+        process.env.RESEND_COOLDOWN_SECOND ??
+          configDefaults.otp.resendCooldownSeconds,
+      ),
+      maxAttempts: Number(
+        process.env.OTP_ATTEMPTS ?? configDefaults.otp.maxAttempts,
+      ),
+      expirationMinutes: Number(
+        process.env.OTP_EXPIRATION_MINUTES ??
+          configDefaults.otp.expirationMinutes,
+      ),
+      resetTokenExpirationMinutes: Number(
+        process.env.RESET_TOKEN_EXPIRATION_MINUTES ??
+          configDefaults.otp.resetTokenExpirationMinutes,
+      ),
+    },
     github: {
       username: process.env.GITHUB_USERNAME ?? '',
       token: process.env.GITHUB_TOKEN ?? '',

@@ -8,62 +8,73 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import type { AuthUser } from '../auth/common/auth-user';
+import { CurrentUser } from '../../decorators/current-user.decorator';
 import { TestimonialService } from './testimonial.service';
-import { SearchTestimonialQueryDto, TestimonialDto, TestimonialScopedIdParamDto, TestimonialUserParamDto, UpdateTestimonialDto } from './common/testimonial.dto';
+import {
+  SearchTestimonialQueryDto,
+  TestimonialDto,
+  TestimonialScopedIdParamDto,
+  UpdateTestimonialDto,
+} from './common/testimonial.dto';
 
 @Controller('api/v1/testimonial')
 export class TestimonialController {
   constructor(private readonly testimonialService: TestimonialService) {}
 
-  @Post(':user_id')
+  @Post()
   async createTestimonial(
-    @Param() params: TestimonialUserParamDto,
+    @CurrentUser() user: AuthUser,
     @Body() body: TestimonialDto,
   ) {
-    return await this.testimonialService.addTestimonial(params.user_id, body);
+    return await this.testimonialService.addTestimonial(user.userId, body);
   }
 
-  @Get(':user_id')
-  async getAllTestimonials(@Param() params: TestimonialUserParamDto) {
-    return await this.testimonialService.getAllTestimonials(params.user_id);
+  @Get()
+  async getAllTestimonials(@CurrentUser() user: AuthUser) {
+    return await this.testimonialService.getAllTestimonials(user.userId);
   }
 
-  @Get(':user_id/search')
+  @Get('search')
   async searchTestimonials(
-    @Param() params: TestimonialUserParamDto,
+    @CurrentUser() user: AuthUser,
     @Query() query: SearchTestimonialQueryDto,
   ) {
-    return await this.testimonialService.searchTestimonials(
-      params.user_id,
-      query,
-    );
+    return await this.testimonialService.searchTestimonials(user.userId, query);
   }
 
-  @Get(':user_id/:id')
-  async getTestimonialById(@Param() params: TestimonialScopedIdParamDto) {
+  @Get(':id')
+  async getTestimonialById(
+    @CurrentUser() user: AuthUser,
+    @Param() params: TestimonialScopedIdParamDto,
+  ) {
     return await this.testimonialService.getTestimonialById(
       params.id,
-      params.user_id,
+      user.userId,
     );
   }
 
-  @Patch(':user_id/:id')
+  @Patch(':id')
   async updateTestimonial(
+    @CurrentUser() user: AuthUser,
     @Param() params: TestimonialScopedIdParamDto,
     @Body() body: UpdateTestimonialDto,
   ) {
     return await this.testimonialService.updateTestimonial(
       params.id,
-      params.user_id,
+      user.userId,
       body,
     );
   }
 
-  @Delete(':user_id/:id')
-  async deleteTestimonial(@Param() params: TestimonialScopedIdParamDto) {
+  @Delete(':id')
+  async deleteTestimonial(
+    @CurrentUser() user: AuthUser,
+    @Param() params: TestimonialScopedIdParamDto,
+  ) {
     return await this.testimonialService.deleteTestimonial(
       params.id,
-      params.user_id,
+      user.userId,
     );
   }
 }

@@ -58,15 +58,6 @@ export class UserSkillNotFoundException extends BadRequestException {
   }
 }
 
-export class UserSearchQueryRequiredException extends BadRequestException {
-  constructor() {
-    super({
-      message: 'Either name or skill_id query parameter is required',
-      error: 'Bad Request',
-    });
-  }
-}
-
 export class UserNotFoundException extends NotFoundException {
   constructor() {
     super({

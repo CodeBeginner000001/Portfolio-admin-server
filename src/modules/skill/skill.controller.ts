@@ -9,7 +9,11 @@ import {
   Query,
 } from '@nestjs/common';
 import { SkillService } from './skill.service';
-import { SearchSkillQueryDto, SkillDto, UpdateSkillDto } from './common/skill.dto';
+import {
+  SearchSkillQueryDto,
+  SkillDto,
+  UpdateSkillDto,
+} from './common/skill.dto';
 
 @Controller('api/v1/skills')
 export class SkillController {

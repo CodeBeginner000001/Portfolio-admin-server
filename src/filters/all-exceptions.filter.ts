@@ -128,6 +128,19 @@ export class AllExceptionsFilter implements ExceptionFilter {
       path: request.originalUrl || request.url,
     };
 
+    if (exception instanceof HttpException) {
+      const body = exception.getResponse();
+      if (
+        typeof body === 'object' &&
+        body !== null &&
+        'retryAfter' in body &&
+        typeof body.retryAfter === 'number'
+      ) {
+        errorResponse.retryAfter = body.retryAfter;
+        response.setHeader('Retry-After', String(body.retryAfter));
+      }
+    }
+
     response.status(statusCode).json(errorResponse);
   }
 }

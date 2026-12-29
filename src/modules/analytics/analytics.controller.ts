@@ -1,19 +1,21 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
+import type { AuthUser } from '../auth/common/auth-user';
+import { CurrentUser } from '../../decorators/current-user.decorator';
 import { AnalyticsService } from './analytics.service';
 
 @Controller('api/v1/analytics')
 export class AnalyticsController {
   constructor(private readonly analyticsService: AnalyticsService) {}
-  @Get('/profile-data/:user_id')
-  async profileDataCount(@Param() params: { user_id: string }) {
-    return await this.analyticsService.profileDataCount(params.user_id);
+  @Get('/profile-data')
+  async profileDataCount(@CurrentUser() user: AuthUser) {
+    return await this.analyticsService.profileDataCount(user.userId);
   }
-  @Get('/insights/:user_id')
-  async insights(@Param() params: { user_id: string }) {
-    return await this.analyticsService.insights(params.user_id);
+  @Get('/insights')
+  async insights(@CurrentUser() user: AuthUser) {
+    return await this.analyticsService.insights(user.userId);
   }
-  @Get('/recent-data/:user_id')
-  async recentData(@Param() params: { user_id: string }) {
-    return await this.analyticsService.recentData(params.user_id);
+  @Get('/recent-data')
+  async recentData(@CurrentUser() user: AuthUser) {
+    return await this.analyticsService.recentData(user.userId);
   }
 }

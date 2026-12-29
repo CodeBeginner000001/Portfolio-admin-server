@@ -16,9 +16,9 @@ export class AchievementService {
     private readonly userCollection: Model<UserDocument>,
   ) {}
 
-  async createAchievement(body: CreateAchievement) {
+  async createAchievement(userId: string, body: CreateAchievement) {
     try {
-      const scopedUserId = await this.resolveValidatedUserId(body.user_id);
+      const scopedUserId = await this.resolveValidatedUserId(userId);
 
       const achievementDate = new Date(body.achievement_date);
       await this.ensureAchievementDoesNotExist({

@@ -19,12 +19,6 @@ const normalizeOptionalAsset = ({ value }: { value: unknown }) =>
   value === '' || value === null ? undefined : value;
 
 export class ExperienceDto {
-  @IsMongoId({
-    message: 'user_id: user_id must be a valid ',
-  })
-  @IsNotEmpty({ message: 'user_id: user_id is required' })
-  user_id!: string;
-
   @IsNotEmpty({ message: 'start_date: start_date is required' })
   @IsDateString(
     {},
@@ -162,15 +156,7 @@ export class UpdateExperienceDto {
   tech_stack?: string[];
 }
 
-export class ExperienceUserParamDto {
-  @IsMongoId({
-    message: 'user_id: user_id must be a valid',
-  })
-  @IsNotEmpty({ message: 'user_id: user_id is required' })
-  user_id!: string;
-}
-
-export class ExperienceScopedIdParamDto extends ExperienceUserParamDto {
+export class ExperienceScopedIdParamDto {
   @IsMongoId({
     message: 'id: id must be a valid',
   })

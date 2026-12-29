@@ -11,10 +11,24 @@ import {
 } from 'class-validator';
 import { configDefaults } from '../../../config/config.constants';
 
+export const UPLOAD_FOLDERS = [
+  'skills',
+  'experience',
+  'testimonials',
+  'achievements/images',
+  'achievements/certificates',
+  'blogs/images',
+  'projects/images',
+  'avatars',
+  'about',
+  'resumes',
+] as const;
+
 export class GenerateSignedUploadDto {
   @IsString()
   @IsNotEmpty()
-  folder!: string;
+  @IsIn(UPLOAD_FOLDERS)
+  folder!: (typeof UPLOAD_FOLDERS)[number];
 
   @Type(() => Number)
   @IsInt()

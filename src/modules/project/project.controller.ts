@@ -8,49 +8,60 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import type { AuthUser } from '../auth/common/auth-user';
+import { CurrentUser } from '../../decorators/current-user.decorator';
 import { ProjectService } from './project.service';
-import { ProjectDto, ProjectScopedIdParamDto, ProjectUserParamDto, SearchProjectQueryDto, UpdateProjectDto } from './common/project.dto';
+import {
+  ProjectDto,
+  ProjectScopedIdParamDto,
+  SearchProjectQueryDto,
+  UpdateProjectDto,
+} from './common/project.dto';
 
 @Controller('api/v1/project')
 export class ProjectController {
   constructor(private readonly projectService: ProjectService) {}
 
-  @Post(':user_id')
-  async createProject(
-    @Param() params: ProjectUserParamDto,
-    @Body() body: ProjectDto,
-  ) {
-    return this.projectService.createProject(params.user_id, body);
+  @Post()
+  async createProject(@CurrentUser() user: AuthUser, @Body() body: ProjectDto) {
+    return this.projectService.createProject(user.userId, body);
   }
 
-  @Get(':user_id')
-  async getAllProjects(@Param() params: ProjectUserParamDto) {
-    return this.projectService.getAllProjects(params.user_id);
+  @Get()
+  async getAllProjects(@CurrentUser() user: AuthUser) {
+    return this.projectService.getAllProjects(user.userId);
   }
 
-  @Get(':user_id/search')
+  @Get('search')
   async searchProjects(
-    @Param() params: ProjectUserParamDto,
+    @CurrentUser() user: AuthUser,
     @Query() query: SearchProjectQueryDto,
   ) {
-    return this.projectService.searchProjects(params.user_id, query);
+    return this.projectService.searchProjects(user.userId, query);
   }
 
-  @Get(':user_id/:id')
-  async getProjectById(@Param() params: ProjectScopedIdParamDto) {
-    return this.projectService.getProjectById(params.id, params.user_id);
+  @Get(':id')
+  async getProjectById(
+    @CurrentUser() user: AuthUser,
+    @Param() params: ProjectScopedIdParamDto,
+  ) {
+    return this.projectService.getProjectById(params.id, user.userId);
   }
 
-  @Patch(':user_id/:id')
+  @Patch(':id')
   async updateProject(
+    @CurrentUser() user: AuthUser,
     @Param() params: ProjectScopedIdParamDto,
     @Body() body: UpdateProjectDto,
   ) {
-    return this.projectService.updateProject(params.id, params.user_id, body);
+    return this.projectService.updateProject(params.id, user.userId, body);
   }
 
-  @Delete(':user_id/:id')
-  async deleteProject(@Param() params: ProjectScopedIdParamDto) {
-    return this.projectService.deleteProject(params.id, params.user_id);
+  @Delete(':id')
+  async deleteProject(
+    @CurrentUser() user: AuthUser,
+    @Param() params: ProjectScopedIdParamDto,
+  ) {
+    return this.projectService.deleteProject(params.id, user.userId);
   }
 }

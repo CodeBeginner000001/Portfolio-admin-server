@@ -1,5 +1,4 @@
 import { z } from 'zod';
-
 const envSchema = z
   .object({
     NODE_ENV: z.enum(['dev', 'prod']).default('dev'),
@@ -34,6 +33,23 @@ const envSchema = z
     CLOUDINARY_MAX_RETRIES: z.coerce.number().int().min(0).optional(),
     CLOUDINARY_RETRY_DELAY_SECONDS: z.coerce.number().positive().optional(),
     CLOUDINARY_COOLDOWN_SECONDS: z.coerce.number().positive().optional(),
+
+    AWS_REGION: z.string().min(1).optional(),
+    AWS_ACCESS_KEY_ID: z.string().min(1).optional(),
+    AWS_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+    AWS_SQS_EMAIL_QUEUE_URL: z.string().url().optional(),
+    SUPPORT_EMAIL: z.string().email().optional(),
+
+    JWT_SECRET: z.string().min(1).optional(),
+    JWT_EXPIRES_IN: z.string().min(1).optional(),
+    RESEND_COOLDOWN_SECOND: z.coerce.number().int().positive().optional(),
+    OTP_ATTEMPTS: z.coerce.number().int().positive().optional(),
+    OTP_EXPIRATION_MINUTES: z.coerce.number().int().positive().optional(),
+    RESET_TOKEN_EXPIRATION_MINUTES: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional(),
   })
   .superRefine((config, ctx) => {
     if (config.NODE_ENV !== 'prod') return;
@@ -49,6 +65,7 @@ const envSchema = z
       'MONGO_PROD_DB_NAME',
       'MONGO_PROD_URL',
       'ENCRYPTION_SECRET',
+      'JWT_SECRET',
       'CLOUDINARY_CLOUD_NAME',
       'CLOUDINARY_API_KEY',
       'CLOUDINARY_API_SECRET',
