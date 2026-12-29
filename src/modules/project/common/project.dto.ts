@@ -1,4 +1,4 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
@@ -11,7 +11,9 @@ import {
   IsObject,
   IsOptional,
   IsString,
+  IsUrl,
   Validate,
+  ValidateIf,
   ValidateNested,
 } from 'class-validator';
 import { CloudinaryAssetDto } from '../../../services/cloudinary/common/cloudinary.dto';
@@ -198,22 +200,32 @@ class ProjectFutureImprovementDto {
   description?: string;
 }
 
-class ProjectRepositoryDto {
-  @IsOptional()
-  @IsString()
-  type?: string;
+const trimString = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
 
-  @IsOptional()
-  @IsString()
-  url?: string;
+const LINK_URL_OPTIONS = {
+  protocols: ['http', 'https'],
+  require_protocol: true,
+};
 
-  @IsOptional()
+class ProjectLinkDto {
+  @Transform(trimString)
   @IsString()
-  branch?: string;
+  @IsNotEmpty({ message: 'links: name is required' })
+  name!: string;
 
-  @IsOptional()
-  @IsString()
-  visibility?: string;
+  @Transform(trimString)
+  @IsUrl(LINK_URL_OPTIONS, {
+    message: 'links: url must be a valid http or https URL',
+  })
+  url!: string;
+
+  @Transform(trimString)
+  @ValidateIf((_, value) => value !== undefined && value !== '')
+  @IsUrl(LINK_URL_OPTIONS, {
+    message: 'links: logoUrl must be a valid http or https URL',
+  })
+  logoUrl?: string;
 }
 
 class ProjectAuthorDto {
@@ -365,15 +377,11 @@ export class ProjectDto {
   @Type(() => ProjectFutureImprovementDto)
   futureImprovements?: ProjectFutureImprovementDto[];
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => ProjectRepositoryDto)
-  repository?: ProjectRepositoryDto[];
-
-  @IsOptional()
-  @IsString()
-  liveUrl?: string;
+  @Type(() => ProjectLinkDto)
+  links?: ProjectLinkDto[];
 
   @IsOptional()
   @ValidateNested()
@@ -479,15 +487,11 @@ export class UpdateProjectDto {
   @Type(() => ProjectFutureImprovementDto)
   futureImprovements?: ProjectFutureImprovementDto[];
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => ProjectRepositoryDto)
-  repository?: ProjectRepositoryDto[];
-
-  @IsOptional()
-  @IsString()
-  liveUrl?: string;
+  @Type(() => ProjectLinkDto)
+  links?: ProjectLinkDto[];
 
   @IsOptional()
   @ValidateNested()

@@ -65,11 +65,10 @@ export interface ProjectFutureImprovement {
   description?: string;
 }
 
-export interface ProjectRepository {
-  type?: string;
-  url?: string;
-  branch?: string;
-  visibility?: string;
+export interface ProjectLink {
+  name: string;
+  url: string;
+  logoUrl?: string;
 }
 
 export interface ProjectAuthor {
@@ -115,8 +114,7 @@ export interface CreateProject {
   deployment?: ProjectFlexibleObject[];
   environmentVariables?: ProjectFlexibleObject[];
   futureImprovements?: ProjectFutureImprovement[];
-  repository?: ProjectRepository[];
-  liveUrl?: string;
+  links?: ProjectLink[];
   author?: ProjectAuthor;
   metadata?: ProjectMetadata;
   seo?: ProjectSeo;

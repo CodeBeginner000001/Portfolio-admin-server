@@ -10,10 +10,10 @@ import type {
   ProjectFlexibleObject,
   ProjectFutureImprovement as ProjectFutureImprovementShape,
   ProjectImage as ProjectImageShape,
+  ProjectLink as ProjectLinkShape,
   ProjectMeta as ProjectMetaShape,
   ProjectMetadata as ProjectMetadataShape,
   ProjectQuestion as ProjectQuestionShape,
-  ProjectRepository as ProjectRepositoryShape,
   ProjectSeo as ProjectSeoShape,
 } from '../modules/project/common/project.interface';
 import { ImageAsset, ImageAssetSchema } from './image-asset.schema';
@@ -187,21 +187,18 @@ const ProjectFutureImprovementSchema = SchemaFactory.createForClass(
 );
 
 @Schema({ _id: false })
-class ProjectRepository implements ProjectRepositoryShape {
-  @Prop({ type: String })
-  type!: string;
+class ProjectLink implements ProjectLinkShape {
+  @Prop({ type: String, required: true, trim: true })
+  name!: string;
 
-  @Prop({ type: String })
+  @Prop({ type: String, required: true, trim: true })
   url!: string;
 
-  @Prop({ type: String })
-  branch!: string;
-
-  @Prop({ type: String })
-  visibility!: string;
+  @Prop({ type: String, trim: true })
+  logoUrl?: string;
 }
 
-const ProjectRepositorySchema = SchemaFactory.createForClass(ProjectRepository);
+const ProjectLinkSchema = SchemaFactory.createForClass(ProjectLink);
 
 @Schema({ _id: false })
 class ProjectAuthor implements ProjectAuthorShape {
@@ -319,11 +316,8 @@ export class Project extends Document {
   @Prop({ type: [ProjectFutureImprovementSchema], default: [] })
   futureImprovements!: ProjectFutureImprovement[];
 
-  @Prop({ type: [ProjectRepositorySchema], default: [] })
-  repository!: ProjectRepository[];
-
-  @Prop({ type: String })
-  liveUrl!: string;
+  @Prop({ type: [ProjectLinkSchema], default: [] })
+  links!: ProjectLink[];
 
   @Prop({ type: ProjectAuthorSchema })
   author!: ProjectAuthor;
@@ -340,3 +334,13 @@ export class Project extends Document {
 
 export const ProjectSchema = SchemaFactory.createForClass(Project);
 ProjectSchema.index({ user_id: 1, slug: 1 }, { unique: true });
+
+// Older documents may still hold the fields replaced by `links`.
+ProjectSchema.set('toJSON', {
+  transform: (_doc, ret) => {
+    const project = ret as Project & { repository?: unknown; liveUrl?: unknown };
+    delete project.repository;
+    delete project.liveUrl;
+    return project;
+  },
+});
