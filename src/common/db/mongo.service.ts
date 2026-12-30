@@ -5,9 +5,11 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectConnection } from '@nestjs/mongoose';
-import { Connection, ConnectionStates } from 'mongoose';
+import mongoose from 'mongoose';
+import { AppLogger } from '../app.logger.js';
 
-import { AppLogger } from '../app.logger';
+type Connection = mongoose.Connection;
+const { ConnectionStates } = mongoose;
 
 type MongoSettings = {
   environment: 'dev' | 'prod';
