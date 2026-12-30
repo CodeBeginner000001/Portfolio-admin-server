@@ -1,7 +1,7 @@
-import { SkillCategoryEnum } from 'src/enums';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, HydratedDocument } from 'mongoose';
 import { ImageAsset, ImageAssetSchema } from './image-asset.schema';
+import { SkillCategoryEnum } from '../modules/skill/common/skill.enum';
 
 export type SkillDocument = HydratedDocument<Skill>;
 

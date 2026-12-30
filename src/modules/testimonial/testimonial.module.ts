@@ -1,11 +1,9 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-
-import { Testimonial, TestimonialSchema } from 'src/schema/testimonial.schema';
-import { User, UserSchema } from 'src/schema/user.schema';
-
 import { TestimonialController } from './testimonial.controller';
 import { TestimonialService } from './testimonial.service';
+import { Testimonial, TestimonialSchema } from '../../schema/testimonial.schema';
+import { User, UserSchema } from '../../schema/user.schema';
 
 @Module({
   imports: [

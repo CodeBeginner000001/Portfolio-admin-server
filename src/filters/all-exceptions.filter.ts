@@ -7,8 +7,7 @@ import {
 } from '@nestjs/common';
 import type { ValidationError } from 'class-validator';
 import { Request, Response } from 'express';
-
-import { ErrorResponse } from 'src/interfaces/api-response.interface';
+import { ErrorResponse } from '../interfaces/api-response.interface';
 
 const VALIDATION_CONSTRAINT_PRIORITY = [
   'isDefined',
@@ -128,6 +127,19 @@ export class AllExceptionsFilter implements ExceptionFilter {
       timeStamp: new Date().toISOString(),
       path: request.originalUrl || request.url,
     };
+
+    if (exception instanceof HttpException) {
+      const body = exception.getResponse();
+      if (
+        typeof body === 'object' &&
+        body !== null &&
+        'retryAfter' in body &&
+        typeof body.retryAfter === 'number'
+      ) {
+        errorResponse.retryAfter = body.retryAfter;
+        response.setHeader('Retry-After', String(body.retryAfter));
+      }
+    }
 
     response.status(statusCode).json(errorResponse);
   }

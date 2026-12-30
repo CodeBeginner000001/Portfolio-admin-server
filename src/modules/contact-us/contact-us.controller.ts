@@ -1,6 +1,6 @@
 import { Controller, Post, Body } from '@nestjs/common';
-import { ContactUsBody } from 'src/dto';
 import { ContactUsService } from './contact-us.service';
+import { ContactUsBody } from './common/contact-us.dto';
 
 @Controller('api/v1/contact-us')
 export class ContactUsController {

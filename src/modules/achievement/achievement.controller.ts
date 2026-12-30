@@ -9,66 +9,70 @@ import {
   Query,
 } from '@nestjs/common';
 
+import type { AuthUser } from '../auth/common/auth-user';
+import { CurrentUser } from '../../decorators/current-user.decorator';
+import { AchievementService } from './achievement.service';
 import {
-  AchievementScopedIdParamDto,
   AchievementDto,
-  AchievementUserParamDto,
+  AchievementScopedIdParamDto,
   SearchAchievementQueryDto,
   UpdateAchievementDto,
-} from 'src/dto';
-
-import { AchievementService } from './achievement.service';
+} from './common/achievement.dto';
 
 @Controller('api/v1/achievement')
 export class AchievementController {
   constructor(private readonly achievementService: AchievementService) {}
 
   @Post()
-  async create(@Body() body: AchievementDto) {
-    return await this.achievementService.createAchievement(body);
+  async create(@CurrentUser() user: AuthUser, @Body() body: AchievementDto) {
+    return await this.achievementService.createAchievement(user.userId, body);
   }
 
-  @Get(':user_id')
-  async findAll(@Param() params: AchievementUserParamDto) {
-    return await this.achievementService.getAllAchievements(params.user_id);
+  @Get()
+  async findAll(@CurrentUser() user: AuthUser) {
+    return await this.achievementService.getAllAchievements(user.userId);
   }
 
-  @Get(':user_id/search')
+  @Get('search')
   async search(
-    @Param() params: AchievementUserParamDto,
+    @CurrentUser() user: AuthUser,
     @Query() query: SearchAchievementQueryDto,
   ) {
-    return await this.achievementService.searchAchievements(
-      params.user_id,
-      query,
-    );
+    return await this.achievementService.searchAchievements(user.userId, query);
   }
 
-  @Get(':user_id/:id')
-  async findOne(@Param() params: AchievementScopedIdParamDto) {
+  @Get(':id')
+  async findOne(
+    @CurrentUser() user: AuthUser,
+    @Param() params: AchievementScopedIdParamDto,
+  ) {
     return await this.achievementService.getAchievementById(
       params.id,
-      params.user_id,
+      user.userId,
     );
   }
 
-  @Patch(':user_id/:id')
+  @Patch(':id')
   async update(
+    @CurrentUser() user: AuthUser,
     @Param() params: AchievementScopedIdParamDto,
     @Body() body: UpdateAchievementDto,
   ) {
     return await this.achievementService.updateAchievement(
       params.id,
-      params.user_id,
+      user.userId,
       body,
     );
   }
 
-  @Delete(':user_id/:id')
-  async remove(@Param() params: AchievementScopedIdParamDto) {
+  @Delete(':id')
+  async remove(
+    @CurrentUser() user: AuthUser,
+    @Param() params: AchievementScopedIdParamDto,
+  ) {
     return await this.achievementService.deleteAchievement(
       params.id,
-      params.user_id,
+      user.userId,
     );
   }
 }

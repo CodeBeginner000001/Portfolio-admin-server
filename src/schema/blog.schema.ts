@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, HydratedDocument, Types } from 'mongoose';
-import { ContentTypeEnum, SectionTypeEnum } from 'src/enums';
 import { ImageAssetSchema, ImageAsset } from './image-asset.schema';
+import { ContentTypeEnum, SectionTypeEnum } from '../modules/blog/common/blog.enum';
 
 export type BlogDocument = HydratedDocument<Blog>;
 

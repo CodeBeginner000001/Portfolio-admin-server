@@ -8,9 +8,8 @@ import {
 } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { Observable, catchError, tap, throwError } from 'rxjs';
-
-import { AppLogger } from 'src/common/app.logger';
-import { AppRequest } from 'src/middleware/request-context.middleware';
+import { AppLogger } from '../common/app.logger';
+import { AppRequest } from '../middleware/request-context.middleware';
 
 function getErrorMessage(error: unknown): string {
   if (error instanceof Error) {

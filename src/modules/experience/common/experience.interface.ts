@@ -1,0 +1,40 @@
+import { CloudinaryImageAsset } from "../../../services/cloudinary/common/image.interface";
+
+export interface CreateExperience {
+  start_date: string;
+  end_date?: string;
+  location?: string;
+  designation: string;
+  description?: string;
+  responsibilities?: string[];
+  organization_name: string;
+  organization_logo_url?: CloudinaryImageAsset;
+  organization_url?: string;
+  tech_stack?: string[];
+}
+
+export interface UpdateExperience {
+  start_date?: string;
+  end_date?: string;
+  location?: string;
+  designation?: string;
+  description?: string;
+  responsibilities?: string[];
+  organization_name?: string;
+  organization_logo_url?: CloudinaryImageAsset;
+  organization_url?: string;
+  tech_stack?: string[];
+}
+
+export interface ResolvedExperienceInput {
+  start_date: string;
+  end_date?: string;
+  location?: string;
+  designation: string;
+  description?: string;
+  responsibilities?: string[];
+  organization_name: string;
+  organization_logo_url?: CloudinaryImageAsset;
+  organization_url?: string;
+  tech_stack?: string[];
+}

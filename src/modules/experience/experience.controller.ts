@@ -9,66 +9,70 @@ import {
   Query,
 } from '@nestjs/common';
 
+import type { AuthUser } from '../auth/common/auth-user';
+import { CurrentUser } from '../../decorators/current-user.decorator';
+import { ExperienceService } from './experience.service';
 import {
-  ExperienceScopedIdParamDto,
   ExperienceDto,
-  ExperienceUserParamDto,
+  ExperienceScopedIdParamDto,
   SearchExperienceQueryDto,
   UpdateExperienceDto,
-} from 'src/dto';
-
-import { ExperienceService } from './experience.service';
+} from './common/experience.dto';
 
 @Controller('api/v1/experience')
 export class ExperienceController {
   constructor(private readonly experienceService: ExperienceService) {}
 
   @Post()
-  async create(@Body() body: ExperienceDto) {
-    return await this.experienceService.createExperience(body);
+  async create(@CurrentUser() user: AuthUser, @Body() body: ExperienceDto) {
+    return await this.experienceService.createExperience(user.userId, body);
   }
 
-  @Get(':user_id')
-  async findAll(@Param() params: ExperienceUserParamDto) {
-    return await this.experienceService.getAllExperiences(params.user_id);
+  @Get()
+  async findAll(@CurrentUser() user: AuthUser) {
+    return await this.experienceService.getAllExperiences(user.userId);
   }
 
-  @Get(':user_id/search')
+  @Get('search')
   async search(
-    @Param() params: ExperienceUserParamDto,
+    @CurrentUser() user: AuthUser,
     @Query() query: SearchExperienceQueryDto,
   ) {
-    return await this.experienceService.searchExperiences(
-      params.user_id,
-      query,
-    );
+    return await this.experienceService.searchExperiences(user.userId, query);
   }
 
-  @Get(':user_id/:id')
-  async findOne(@Param() params: ExperienceScopedIdParamDto) {
+  @Get(':id')
+  async findOne(
+    @CurrentUser() user: AuthUser,
+    @Param() params: ExperienceScopedIdParamDto,
+  ) {
     return await this.experienceService.getExperienceById(
       params.id,
-      params.user_id,
+      user.userId,
     );
   }
 
-  @Patch(':user_id/:id')
+  @Patch(':id')
   async update(
+    @CurrentUser() user: AuthUser,
     @Param() params: ExperienceScopedIdParamDto,
     @Body() body: UpdateExperienceDto,
   ) {
     return await this.experienceService.updateExperience(
       params.id,
-      params.user_id,
+      user.userId,
       body,
     );
   }
 
-  @Delete(':user_id/:id')
-  async remove(@Param() params: ExperienceScopedIdParamDto) {
+  @Delete(':id')
+  async remove(
+    @CurrentUser() user: AuthUser,
+    @Param() params: ExperienceScopedIdParamDto,
+  ) {
     return await this.experienceService.deleteExperience(
       params.id,
-      params.user_id,
+      user.userId,
     );
   }
 }

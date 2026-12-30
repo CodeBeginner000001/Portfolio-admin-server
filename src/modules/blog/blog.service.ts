@@ -1,19 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-
-import {
-  BlogUserNotFoundException,
-  BlogNotFoundException,
-  BlogSearchQueryRequiredException,
-  BlogSlugAlreadyExistsException,
-  InvalidBlogUserIdException,
-  InvalidBlogIdException,
-} from 'src/exceptions/blog.exceptions';
-import { CloudinaryImageAsset, CreateBlog, UpdateBlog } from 'src/interfaces';
-import { Blog, BlogDocument } from 'src/schema/blog.schema';
-import { User, UserDocument } from 'src/schema/user.schema';
-import { handleError } from 'src/utils/error-handler';
+import { Blog, BlogDocument } from '../../schema/blog.schema';
+import { User, UserDocument } from '../../schema/user.schema';
+import { CloudinaryImageAsset } from '../../services/cloudinary/common/image.interface';
+import { handleError } from '../../utils/error-handler';
+import { BlogNotFoundException, BlogSearchQueryRequiredException, BlogSlugAlreadyExistsException, BlogUserNotFoundException, InvalidBlogIdException, InvalidBlogUserIdException } from './common/blog.exceptions';
+import { CreateBlog, UpdateBlog } from './common/blog.interface';
 
 @Injectable()
 export class BlogService {

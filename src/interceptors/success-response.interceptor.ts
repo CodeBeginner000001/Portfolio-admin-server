@@ -8,8 +8,8 @@ import {
 import { Request, Response } from 'express';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { SuccessResponse } from '../interfaces/api-response.interface';
 
-import { SuccessResponse } from 'src/interfaces/api-response.interface';
 
 type ExistingSuccessResponse<T> = Partial<SuccessResponse<T>> &
   Record<string, unknown> & {

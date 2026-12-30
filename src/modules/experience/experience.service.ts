@@ -1,24 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-
-import {
-  ExperienceAlreadyExistsException,
-  ExperienceNotFoundException,
-  ExperienceSearchQueryRequiredException,
-  ExperienceUserNotFoundException,
-  InvalidExperienceIdException,
-  InvalidExperienceUserIdException,
-} from 'src/exceptions/experience.exceptions';
-import {
-  CloudinaryImageAsset,
-  ResolvedExperienceInput,
-  UpdateExperience,
-} from 'src/interfaces';
-import { Experience, ExperienceDocument } from 'src/schema/experience.schema';
-import { User, UserDocument } from 'src/schema/user.schema';
-import { handleError } from 'src/utils/error-handler';
-import { slugify } from 'src/utils/slugify';
+import { ExperienceAlreadyExistsException, ExperienceNotFoundException, ExperienceSearchQueryRequiredException, ExperienceUserNotFoundException, InvalidExperienceIdException, InvalidExperienceUserIdException } from './common/experience.exceptions';
+import { CloudinaryImageAsset } from '../../services/cloudinary/common/image.interface';
+import { ResolvedExperienceInput, UpdateExperience } from './common/experience.interface';
+import { handleError } from '../../utils/error-handler';
+import { Experience, ExperienceDocument } from '../../schema/experience.schema';
+import { User, UserDocument } from '../../schema/user.schema';
+import { slugify } from '../../utils/slugify';
 
 @Injectable()
 export class ExperienceService {
@@ -29,9 +18,9 @@ export class ExperienceService {
     private readonly userCollection: Model<UserDocument>,
   ) {}
 
-  async createExperience(body: ResolvedExperienceInput) {
+  async createExperience(ownerId: string, body: ResolvedExperienceInput) {
     try {
-      const userId = await this.resolveValidatedUserId(body.user_id);
+      const userId = await this.resolveValidatedUserId(ownerId);
       const organizationLogo = this.resolveOrganizationLogo(
         body.organization_name,
         body.organization_logo_url,

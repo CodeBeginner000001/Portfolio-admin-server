@@ -1,25 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-
-import {
-  InvalidTestimonialIdException,
-  InvalidTestimonialUserIdException,
-  TestimonialAlreadyExistsException,
-  TestimonialNotFoundException,
-  TestimonialSearchQueryRequiredException,
-  TestimonialUserNotFoundException,
-} from 'src/exceptions/testimonial.exceptions';
-import {
-  CreateTestimonial,
-  UpdateTestimonial,
-} from 'src/interfaces/testimonial.interface';
-import {
-  Testimonial,
-  TestimonialDocument,
-} from 'src/schema/testimonial.schema';
-import { User, UserDocument } from 'src/schema/user.schema';
-import { handleError } from 'src/utils/error-handler';
+import { Testimonial, TestimonialDocument } from '../../schema/testimonial.schema';
+import { User, UserDocument } from '../../schema/user.schema';
+import { handleError } from '../../utils/error-handler';
+import { InvalidTestimonialIdException, InvalidTestimonialUserIdException, TestimonialAlreadyExistsException, TestimonialNotFoundException, TestimonialSearchQueryRequiredException, TestimonialUserNotFoundException } from './common/testimonial.exceptions';
+import { CreateTestimonial, UpdateTestimonial } from './common/testimonial.interface';
 
 @Injectable()
 export class TestimonialService {

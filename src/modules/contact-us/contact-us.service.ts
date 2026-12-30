@@ -1,10 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-
-import { ContactUsSubmissionFailedException } from 'src/exceptions/contact-us.exceptions';
-import { ContactUsBody } from '../../interfaces';
 import { ContactUs } from '../../schema/contact-us.schema';
+import { ContactUsBody } from './common/contact-us.dto';
+import { ContactUsSubmissionFailedException } from './common/contact-us.exceptions';
 
 @Injectable()
 export class ContactUsService {

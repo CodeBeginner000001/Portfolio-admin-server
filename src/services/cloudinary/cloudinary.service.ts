@@ -6,15 +6,9 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { v2 as cloudinary } from 'cloudinary';
-
-import { AppLogger } from 'src/common/app.logger';
-import { configDefaults } from 'src/config';
-import {
-  CloudinaryConfigurationMissingException,
-  CloudinaryFolderRequiredException,
-  CloudinaryInvalidImageCountException,
-  CloudinarySignedUploadGenerationException,
-} from 'src/exceptions/cloudinary.exceptions';
+import { AppLogger } from '../../common/app.logger';
+import { CloudinaryConfigurationMissingException, CloudinaryFolderRequiredException, CloudinaryInvalidImageCountException, CloudinarySignedUploadGenerationException } from './common/cloudinary.exceptions';
+import { configDefaults } from '../../config/config.constants';
 
 export interface SignedUploadItem {
   index: number;
@@ -49,18 +43,17 @@ export class CloudinaryService implements OnModuleInit, OnApplicationShutdown {
 
   async onModuleInit(): Promise<void> {
     const environment =
-      this.configService.getOrThrow<string>('NODE_ENV') === 'production'
-        ? 'prod'
-        : 'dev';
+      this.configService.getOrThrow<string>('NODE_ENV');
+      
     const maxRetries = Math.max(
-      this.configService.getOrThrow<number>('CLOUDINARY_MAX_RETRIES'),
+      this.configService.getOrThrow<number>('cloudinary.maxRetries'),
       1,
     );
     const retryDelayMs =
-      this.configService.getOrThrow<number>('CLOUDINARY_RETRY_DELAY_SECONDS') *
+      this.configService.getOrThrow<number>('cloudinary.retryDelaySeconds') *
       1000;
     const cooldownMs =
-      this.configService.getOrThrow<number>('CLOUDINARY_COOLDOWN_SECONDS') *
+      this.configService.getOrThrow<number>('cloudinary.cooldownSeconds') *
       1000;
 
     const credentials = this.getCloudinaryCredentials(false);
@@ -261,9 +254,9 @@ export class CloudinaryService implements OnModuleInit, OnApplicationShutdown {
   private getCloudinaryCredentials(
     throwIfMissing = true,
   ): CloudinaryCredentials | null {
-    const cloudName = this.configService.get<string>('CLOUDINARY_CLOUD_NAME');
-    const apiKey = this.configService.get<string>('CLOUDINARY_API_KEY');
-    const apiSecret = this.configService.get<string>('CLOUDINARY_API_SECRET');
+    const cloudName = this.configService.get<string>('cloudinary.cloudName');
+    const apiKey = this.configService.get<string>('cloudinary.apiKey');
+    const apiSecret = this.configService.get<string>('cloudinary.apiSecret');
 
     if (!cloudName || !apiKey || !apiSecret) {
       if (throwIfMissing) {

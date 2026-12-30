@@ -4,13 +4,11 @@ import {
   NestModule,
   RequestMethod,
 } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DbModule } from './common/db/db.module';
-import { validateEnv } from './config';
 import { AllExceptionsFilter } from './filters/all-exceptions.filter';
 import { LoggingInterceptor } from './interceptors/logging.interceptor';
 import { SuccessResponseInterceptor } from './interceptors/success-response.interceptor';
@@ -26,15 +24,12 @@ import { ContactUsModule } from './modules/contact-us/contact-us.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { ProjectModule } from './modules/project/project.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
+import { AppConfigModule } from './config/config.module';
 
 @Module({
   controllers: [AppController],
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-      envFilePath: '.env',
-      validate: validateEnv,
-    }),
+    AppConfigModule,
     DbModule,
     AuthModule,
     UserModule,
