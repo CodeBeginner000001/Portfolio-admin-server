@@ -37,9 +37,9 @@ There is no `setGlobalPrefix()`. The `api/v1` prefix is part of the controller p
 | `POST` | `/api/v1/auth/otp/send` | Send a login OTP | Guest only |
 | `POST` | `/api/v1/auth/otp/resend` | Send a new login OTP after the resend wait | Guest only |
 | `POST` | `/api/v1/auth/otp/verify` | Verify a login OTP and return a JWT | Guest only |
-| `POST` | `/api/v1/auth/forgot-password` | Email a reset OTP and password-change link | No |
-| `POST` | `/api/v1/auth/forgot-password/resend-otp` | Resend the reset email after the resend wait | No |
-| `POST` | `/api/v1/auth/forgot-password/verify-otp` | Verify a reset OTP and return a reset token | No |
+| `POST` | `/api/v1/auth/forgot-password` | Email a reset OTP | No |
+| `POST` | `/api/v1/auth/forgot-password/resend-otp` | Resend the reset OTP after the resend wait | No |
+| `POST` | `/api/v1/auth/forgot-password/verify-otp` | Verify a reset OTP and email a password-change link | No |
 | `POST` | `/api/v1/auth/forgot-password/reset` | Set a new password using the reset token | No |
 
 ---
@@ -648,19 +648,15 @@ The OTP is consumed and cannot be used again. A login OTP cannot be used to rese
 
 Request: `{ "email": "ashu@example.com" }`.
 
-If the account exists, the server emails a 6-digit OTP and a password-change link:
+If the account exists, the server emails a 6-digit OTP only. No reset token or password-change link is created at this step.
 
-```text
-<CLIENT_URL>/reset-password?token=<resetToken>
-```
-
-The response has the same structure and generic message as the login OTP send endpoint. Requesting a new reset email invalidates any previous reset OTP and reset token.
+The response has the same structure and generic message as the login OTP send endpoint. Requesting a new reset OTP invalidates any previous reset OTP and any outstanding reset token.
 
 ### POST `/api/v1/auth/forgot-password/resend-otp`
 
 Request: `{ "email": "ashu@example.com" }`.
 
-Sends a new reset email. This is the same flow as `/forgot-password`, including the 30-second wait. The response has the same structure and generic message.
+Sends a new reset OTP. This is the same flow as `/forgot-password`, including the 30-second wait. The response has the same structure and generic message.
 
 ### POST `/api/v1/auth/forgot-password/verify-otp`
 
@@ -671,14 +667,21 @@ Sends a new reset email. This is the same flow as `/forgot-password`, including 
 }
 ```
 
-Success `data`:
+If the OTP is valid, the server creates a reset token and emails a password-change link:
+
+```text
+<CLIENT_URL>/reset-password?token=<resetToken>
+```
+
+The reset token is not returned in the API response. Success `data`:
 
 ```json
 {
-  "resetToken": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
   "expiresIn": 900
 }
 ```
+
+`expiresIn` is the reset-link lifetime in seconds. The OTP is consumed after the link is queued.
 
 ### POST `/api/v1/auth/forgot-password/reset`
 
@@ -690,7 +693,7 @@ Success `data`:
 }
 ```
 
-The reset token can come from the email link or from a successful OTP verification. Both password fields must match and contain 8 to 128 characters. The reset token is single-use. The server stores the new password hash, deletes outstanding OTP records for that email, and queues a password-changed email. Success `data` is `{}`. The user can then log in with the new password.
+The reset token comes from the password-change email sent after OTP verification. Both password fields must match and contain 8 to 128 characters. The reset token is single-use. The server stores the new password hash, deletes outstanding OTP records for that email, and queues a password-changed email. Success `data` is `{}`. The user can then log in with the new password.
 
 ### OTP and JWT configuration
 
@@ -749,6 +752,7 @@ The `auth-otps` collection stores one document per normalized email and purpose 
 | --- | --- | --- |
 | Login OTP | `src/modules/auth/template/login-otp.template.ts` | `VERIFY_EMAIL` |
 | Forgot-password OTP | `src/modules/auth/template/forgot-password-otp.template.ts` | `FORGOT_PASSWORD` |
+| Password-reset link | `src/modules/auth/template/reset-password-link.template.ts` | `FORGOT_PASSWORD` |
 | Password changed | `src/modules/auth/template/password-changed.template.ts` | `RESET_PASSWORD` |
 
 | Environment variable | Purpose |
@@ -758,7 +762,7 @@ The `auth-otps` collection stores one document per normalized email and purpose 
 | `AWS_SQS_EMAIL_QUEUE_URL` | Queue consumed by the LinkLab email Lambda |
 | `SUPPORT_EMAIL` | Optional support address displayed in emails |
 
-If an OTP email cannot be queued, that OTP record is deleted and the API returns `503`. If the password-changed email cannot be queued, the password remains changed.
+If an OTP email cannot be queued, that OTP record is deleted and the API returns `503`. If the password-reset link email cannot be queued after a valid OTP, the reset token is cleared, the OTP remains usable, and the API returns `503`. If the password-changed email cannot be queued, the password remains changed.
 
 ---
 

@@ -2214,7 +2214,7 @@
                 "auth": {
                   "type": "noauth"
                 },
-                "description": "This route is public and does not require a JWT."
+                "description": "Sends a password-reset OTP. No reset link is emailed until the OTP is verified.\nThis route is public and does not require a JWT."
               },
               "response": [
                 {
@@ -2449,7 +2449,7 @@
                     "resend-otp"
                   ]
                 },
-                "description": "Sends a new password-reset OTP after the 30-second wait. This is the same flow as POST /auth/forgot-password.\nThis route is public and does not require a JWT.",
+                "description": "Sends a new password-reset OTP after the 30-second wait. This is the same flow as POST /auth/forgot-password and still does not send a reset link.\nThis route is public and does not require a JWT.",
                 "auth": {
                   "type": "noauth"
                 }
@@ -2694,7 +2694,7 @@
                 "auth": {
                   "type": "noauth"
                 },
-                "description": "This route is public and does not require a JWT."
+                "description": "Verifies the reset OTP. On success the server emails a password-change link. The reset token is not returned in this response; copy it from the emailed URL.\nThis route is public and does not require a JWT."
               },
               "response": [
                 {
@@ -2743,7 +2743,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"success\": true,\n  \"statusCode\": 200,\n  \"message\": \"OTP verified successfully.\",\n  \"data\": {\n    \"resetToken\": \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\n    \"expiresIn\": 900\n  },\n  \"timeStamp\": \"2026-04-08T06:09:30.000Z\",\n  \"path\": \"/api/v1/auth/forgot-password/verify-otp\"\n}"
+                  "body": "{\n  \"success\": true,\n  \"statusCode\": 200,\n  \"message\": \"If that account exists, a password reset link was sent.\",\n  \"data\": {\n    \"expiresIn\": 900\n  },\n  \"timeStamp\": \"2026-04-08T06:09:30.000Z\",\n  \"path\": \"/api/v1/auth/forgot-password/verify-otp\"\n}"
                 },
                 {
                   "name": "Invalid or expired OTP",
@@ -2800,10 +2800,13 @@
                   "script": {
                     "type": "text/javascript",
                     "exec": [
-                      "if (pm.response.code === 200) {",
-                      "  const body = pm.response.json();",
-                      "  pm.collectionVariables.set(\"resetToken\", body.data.resetToken);",
-                      "}"
+                      "pm.test(\"Reset token is delivered by email, not in the verify response\", function () {",
+                      "  if (pm.response.code === 200) {",
+                      "    const body = pm.response.json();",
+                      "    pm.expect(body.data.resetToken).to.be.undefined;",
+                      "    pm.expect(body.data.expiresIn).to.be.a(\"number\");",
+                      "  }",
+                      "});"
                     ]
                   }
                 }
@@ -2847,7 +2850,7 @@
                 "auth": {
                   "type": "noauth"
                 },
-                "description": "This route is public and does not require a JWT."
+                "description": "Sets a new password using the reset token from the password-change email sent after OTP verification. Paste the token from /reset-password?token=... into the resetToken collection variable.\nThis route is public and does not require a JWT."
               },
               "response": [
                 {

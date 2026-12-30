@@ -4,6 +4,7 @@ import { SqsService } from '../../services/aws/sqs/sqs.service';
 import { renderForgotPasswordOtpEmail } from './template/forgot-password-otp.template';
 import { renderLoginOtpEmail } from './template/login-otp.template';
 import { renderPasswordChangedEmail } from './template/password-changed.template';
+import { renderResetPasswordLinkEmail } from './template/reset-password-link.template';
 
 export interface OtpNotificationParams {
   email: string;
@@ -13,7 +14,10 @@ export interface OtpNotificationParams {
   requestId: string;
 }
 
-export interface ForgotPasswordNotificationParams extends OtpNotificationParams {
+export interface ResetPasswordLinkNotificationParams {
+  email: string;
+  name: string;
+  requestId: string;
   resetUrl: string;
   resetTokenExpirationMinutes: number;
 }
@@ -38,14 +42,27 @@ export class NotificationService {
     });
   }
 
-  async queueForgotPasswordOtp(
-    params: ForgotPasswordNotificationParams,
+  async queueForgotPasswordOtp(params: OtpNotificationParams): Promise<void> {
+    await this.sqsService.sendMail({
+      type: 'FORGOT_PASSWORD',
+      to: params.email,
+      subject: 'Your Portfolio Admin password reset code',
+      html: renderForgotPasswordOtpEmail({
+        ...params,
+        supportEmail: this.supportEmail(),
+      }),
+      requestId: params.requestId,
+    });
+  }
+
+  async queuePasswordResetLink(
+    params: ResetPasswordLinkNotificationParams,
   ): Promise<void> {
     await this.sqsService.sendMail({
       type: 'FORGOT_PASSWORD',
       to: params.email,
       subject: 'Reset your Portfolio Admin password',
-      html: renderForgotPasswordOtpEmail({
+      html: renderResetPasswordLinkEmail({
         ...params,
         supportEmail: this.supportEmail(),
       }),

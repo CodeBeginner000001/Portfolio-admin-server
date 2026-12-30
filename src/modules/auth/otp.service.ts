@@ -92,14 +92,9 @@ export class OtpService {
       );
 
       const otp = String(randomInt(0, 1_000_000)).padStart(6, '0');
-      const resetToken =
-        purpose === 'reset' ? randomBytes(32).toString('hex') : undefined;
       const otpExpiresAt = new Date(
         now.getTime() + this.expirationMinutes * 60 * 1000,
       );
-      const resetTokenExpiresAt = resetToken
-        ? new Date(now.getTime() + this.resetTokenExpirationMinutes * 60 * 1000)
-        : undefined;
 
       await this.otpCollection.findOneAndUpdate(
         { email, purpose },
@@ -111,16 +106,8 @@ export class OtpService {
             otpExpiresAt,
             failedAttempts: 0,
             lastSentAt: now,
-            ...(resetToken
-              ? {
-                  resetTokenHash: hashToken(resetToken),
-                  resetTokenExpiresAt,
-                }
-              : {}),
           },
-          ...(purpose === 'login'
-            ? { $unset: { resetTokenHash: 1, resetTokenExpiresAt: 1 } }
-            : {}),
+          $unset: { resetTokenHash: 1, resetTokenExpiresAt: 1 },
         },
         { upsert: true, new: true },
       );
@@ -143,8 +130,6 @@ export class OtpService {
               otp,
               expirationMinutes: this.expirationMinutes,
               requestId,
-              resetUrl: this.resetUrl(resetToken as string),
-              resetTokenExpirationMinutes: this.resetTokenExpirationMinutes,
             });
           }
         } catch {
@@ -208,7 +193,9 @@ export class OtpService {
         );
       }
 
-      const user = await this.userCollection.findOne({ email }).select('email');
+      const user = await this.userCollection
+        .findOne({ email })
+        .select('email name');
       if (!user?.email) {
         throw new InvalidOtpException();
       }
@@ -218,9 +205,11 @@ export class OtpService {
         return this.authService.authSuccess(String(user._id), user.email);
       }
 
+      if (!this.sqsService.isConfigured()) {
+        throw new OtpUnavailableException();
+      }
+
       const resetToken = randomBytes(32).toString('hex');
-      state.otpHash = undefined;
-      state.otpExpiresAt = undefined;
       state.failedAttempts = 0;
       state.resetTokenHash = hashToken(resetToken);
       state.resetTokenExpiresAt = new Date(
@@ -228,13 +217,32 @@ export class OtpService {
       );
       await state.save();
 
+      try {
+        await this.notificationService.queuePasswordResetLink({
+          email,
+          name: user.name,
+          requestId: randomUUID(),
+          resetUrl: this.resetUrl(resetToken),
+          resetTokenExpirationMinutes: this.resetTokenExpirationMinutes,
+        });
+      } catch {
+        this.logger.error('Failed to queue password reset link email.');
+        state.resetTokenHash = undefined;
+        state.resetTokenExpiresAt = undefined;
+        await state.save();
+        throw new OtpUnavailableException();
+      }
+
+      state.otpHash = undefined;
+      state.otpExpiresAt = undefined;
+      await state.save();
+
       return {
         success: true,
         data: {
-          resetToken,
           expiresIn: this.resetTokenExpirationMinutes * 60,
         },
-        message: 'OTP verified successfully.',
+        message: 'If that account exists, a password reset link was sent.',
       };
     } catch (error) {
       if (error instanceof HttpException) {
